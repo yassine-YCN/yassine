@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecommerce Cart</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-white">
+
+    
+    <header class="bg-white border-b">
+        <nav class="max-w-7xl mx-auto flex items-center justify-between py-4 px-4">
+            <div class="flex items-center space-x-2">
+                <img src="./imgs/Logomark.png" alt=""><span class="text-2xl font-bold">Ecommerce</span>
+            </div>
+
+            <div class="hidden md:flex space-x-8">
+                <a href="#" class="hover:text-gray-600">Home</a>
+                <a href="#" class="hover:text-gray-600">Categories</a>
+                <a href="#" class="hover:text-gray-600">About</a>
+                <a href="#" class="hover:text-gray-600">Contact</a>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <input type="text" placeholder="Search products"
+                    class="border px-3 py-1 rounded-lg hidden md:block">
+                <button><img src="./imgs/Icon marcket.png" alt=""></button>
+                <button><img src="./imgs/User.png" alt=""></button>
+            </div>
+        </nav>
+    </header>
+
+    
+    <div class="bg-gray-50 mx-auto px-4 py-6 text-sm text-gray-600">
+        <h1 class="text-4xl text-black font-bold">Cart</h1>
+        Ecommerce > <span class="text-gray-800 font-semibold">Cart</span>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-3 gap-8 pb-20">
+
+        
+        <div class="col-span-2 bg-white p-6 rounded-lg shadow-sm">
+            <h2 class="text-xl font-semibold mb-4">Your cart</h2>
+            <hr>
+
+            
+            <div class="flex items-center justify-between py-6 border-b">
+                <div class="flex items-center space-x-4">
+                    <div class="bg-gray-200">
+                    <img src="./imgs/a8e669c28e2c1947b16876117a87f3867e55e8e1.png" class="w-12 h-12 rounded-lg">
+                    </div>
+                    <div>
+                        <p class="font-semibold">Raw Black T-Shirt Lineup</p>
+                        <div class="flex gap-3 items-center">
+                            <p class="text-sm text-gray-500">Color:</p> <img src="./imgs/Ecommerce (5)/Cart/Title/Circle.png" alt=""> <p>— Size: M</p>
+                        </div>
+                        
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <p class="font-semibold">$75.00</p>
+
+                    <div class="flex items-center border rounded-lg">
+                        <button onclick="updateQty(this, -1)" class="px-3 py-1">−</button>
+                        <span class="px-4">1</span>
+                        <button onclick="updateQty(this, 1)" class="px-3 py-1">+</button>
+                    </div>
+
+                    <button class="text-gray-500 hover:text-red-500">✖</button>
+                </div>
+            </div>
+
+            
+            <div class="flex items-center justify-between py-6">
+                <div class="flex items-center space-x-4">
+                    <div class="bg-gray-200">
+                        <img src="./imgs/cc73aa4a0e8af69dd454db02bbfa89c8b3be4f4a.png" class="w-10 h-10 rounded-lg">
+                    </div>
+                    <div>
+                        <p class="font-semibold">Essential Neutrals</p>
+                    <div class="flex gap-3 items-center">
+                        <p class="text-sm text-gray-500">Color:</p> <img src="./imgs/Ecommerce (6)/Cart/Title/Circle.png" alt=""><p> — Size: M</p>
+                    </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <p class="font-semibold">$22.00</p>
+
+                    <div class="flex items-center border rounded-lg">
+                        <button onclick="updateQty(this, -1)" class="px-3 py-1">−</button>
+                        <span class="px-4">1</span>
+                        <button onclick="updateQty(this, 1)" class="px-3 py-1">+</button>
+                    </div>
+
+                    <button class="text-gray-500 hover:text-red-500">✖</button>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="bg-white p-6 rounded-lg shadow-sm h-fit">
+            <h3 class="text-lg font-semibold mb-4">Order Summary</h3>
+
+            <div class="flex justify-between py-2">
+                <span>Subtotal</span>
+                <span id="subtotal">$90.00</span>
+            </div>
+
+            <div class="flex justify-between py-2">
+                <span>Shipping</span>
+                <span>Free</span>
+            </div>
+
+            <div class="flex justify-between py-2">
+                <span>Tax</span>
+                <span>$3.00</span>
+            </div>
+
+            <hr class="my-3">
+
+            <div class="flex justify-between font-semibold text-lg py-2">
+                <span>Total</span>
+                <span id="total">$100.00</span>
+            </div>
+
+            <button class="w-full bg-black text-white py-3 rounded-lg mt-4 hover:bg-gray-800">
+                Checkout
+            </button>
+
+            <a href="#" class="block text-center mt-4 text-sm underline">Continue Shopping</a>
+        </div>
+
+    </div>
+
+    
+    <footer class="bg-gray-50 border-t py-10 mt-10">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 px-4">
+
+            <div class="flex flex-col gap-7 items-center">
+                <img src="./imgs/Ecommerce (10)/Logo/Footer.png" alt="">
+                <p class="text-gray-500 text-sm">DevCut is a YouTube channel for<br> practical project-based learning.</p>
+                <img src="./imgs/Social Icons.png" alt="">
+            </div>
+
+            <div>
+                <h4 class="font-semibold mb-3">Support</h4>
+                <ul class="space-y-2 text-sm text-gray-600">
+                    <li>FAQ</li>
+                    <li>Terms of use</li>
+                    <li>Privacy Policy</li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-semibold mb-3">Company</h4>
+                <ul class="space-y-2 text-sm text-gray-600">
+                    <li>About us</li>
+                    <li>Contact</li>
+                    <li>Careers</li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-semibold mb-3">Accepted Payments</h4>
+                <div class="flex gap-3">
+                    <img src="./imgs/Ecommerce (7)/Colored Icons/Mastercard.png" alt="">
+                    <img src="./imgs/Ecommerce (8)/Colored Icons/Amex.png" alt="">
+                    <img src="./imgs/Ecommerce (9)/Colored Icons/Visa.png" alt="">
+                </div>
+                
+            </div>
+        </div>
+
+        <p class="text-center text-gray-500 text-sm mt-10">© 2023 DevCut. All rights reserved.</p>
+    </footer>
+    <script>
+        function updateQty(button, change) {
+            const qtyElement = button.parentElement.querySelector("span");
+            let qty = parseInt(qtyElement.innerText);
+
+            qty = Math.max(1, qty + change);
+            qtyElement.innerText = qty;
+        }
+        
+        function updateQty(button, change) {
+        const qtyElement = button.parentElement.querySelector("span");
+        let qty = parseInt(qtyElement.innerText);
+        qty = Math.max(1, qty + change);
+        qtyElement.innerText = qty;
+
+        updateCartTotals();
+    }
+
+    function updateCartTotals() {
+        let items = document.querySelectorAll(".cart-item");
+        let subtotal = 0;
+
+        items.forEach(item => {
+            const price = parseFloat(item.dataset.price);
+            const qty = parseInt(item.querySelector(".item-qty").innerText);
+
+            subtotal += price * qty;
+        });
+
+        const tax = 3.00;
+        const total = subtotal + tax;
+
+        document.getElementById("subtotal").innerText = `$${subtotal.toFixed(2)}`;
+        document.getElementById("total").innerText = `$${total.toFixed(2)}`;
+    }
+    </script>
+
+</body>
+
+</html>
